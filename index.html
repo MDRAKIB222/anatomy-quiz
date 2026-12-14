@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار التشريح — العنق والقلب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf6f3; --surface:#ffffff; --surface2:#fbeeea; --ink:#33222a; --muted:#7d6470;
+  --rose:#c2436b; --rose-soft:#f9dfe8; --teal:#147d74; --teal-soft:#d9efec;
+  --amber:#b97a16; --amber-soft:#fbeed3; --good:#1c7c4d; --good-soft:#dcf2e4;
+  --bad:#b3352c; --bad-soft:#fbe3e0; --line:#eed9de; --shadow:0 10px 30px rgba(120,50,80,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1d1419;--surface:#2a1e25;--surface2:#35252f;--ink:#f6e9ee;--muted:#c4a7b4;
+  --rose:#ef8fab;--rose-soft:#472a38;--teal:#5fc9bc;--teal-soft:#1f3a37;
+  --amber:#eebd6d;--amber-soft:#44351c;--good:#7adba6;--good-soft:#1e3d2c;
+  --bad:#ff9d94;--bad-soft:#472723;--line:#46303c;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+.hero{padding:26px 4px 8px;text-align:center}
+.hero .heart{font-size:15px;color:var(--rose);font-weight:600;letter-spacing:.02em}
+.hero h1{font-family:"Amiri",serif;font-size:clamp(34px,8vw,54px);line-height:1.35;margin:6px 0 4px}
+.hero p{color:var(--muted);margin:0 auto;max-width:560px;font-size:16px}
+.modebar{display:flex;gap:8px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:16px;padding:6px;margin:26px auto 6px;max-width:560px}
+.modebar button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:11px;
+  font-size:16px;font-weight:600;padding:8px 6px;line-height:1.5}
+.modebar button small{display:block;font-weight:400;font-size:12.5px}
+.modebar button.on{background:var(--surface);color:var(--rose);box-shadow:var(--shadow)}
+h2.sec{font-size:20px;margin:30px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;
+  text-align:right;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.cat:hover{transform:translateY(-2px);border-color:var(--rose)}
+.cat .ic{font-size:26px;line-height:1}
+.cat h3{margin:8px 0 2px;font-size:18px}
+.cat p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.cat .n{display:inline-block;margin-top:10px;background:var(--rose-soft);color:var(--rose);
+  border-radius:999px;padding:1px 12px;font-size:13px;font-weight:600}
+.bigrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:560px){.bigrow{grid-template-columns:1fr}}
+.big{border:0;border-radius:18px;padding:18px;font-size:18px;font-weight:700;color:#fff;text-align:right;line-height:1.6}
+.big small{display:block;font-weight:400;font-size:13.5px;opacity:.9}
+.big.mix{background:var(--rose)} .big.all{background:var(--teal)}
+@media(prefers-color-scheme:dark){.big{color:#20141a}}
+details.traps{background:var(--amber-soft);border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin-top:28px}
+details.traps summary{font-weight:700;font-size:17px;padding:12px 0;cursor:pointer;min-height:44px}
+details.traps li{margin:6px 0}
+details.traps ul{padding-inline-start:22px;margin:4px 0 16px}
+/* quiz */
+.topbar{display:flex;align-items:center;gap:10px;margin:8px 0 14px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:3px 14px;font-size:14px;font-weight:600}
+.chip.timer{color:var(--amber)} .chip.timer.low{color:var(--bad)}
+.quit{margin-inline-start:auto;background:none;border:1px solid var(--line);color:var(--muted);
+  border-radius:999px;padding:4px 16px;font-size:14px}
+.bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--rose));
+  border-radius:99px;transition:width .35s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:24px 20px;box-shadow:var(--shadow)}
+.qcat{color:var(--teal);font-weight:700;font-size:14px}
+.qtext{font-size:clamp(19px,4.6vw,23px);font-weight:600;line-height:1.8;margin:6px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:right;width:100%;
+  background:var(--bg);border:2px solid var(--line);border-radius:15px;color:var(--ink);
+  padding:13px 15px;font-size:16.5px;line-height:1.7;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rose)}
+.opt .lt{flex:0 0 30px;height:30px;border-radius:50%;background:var(--surface2);
+  display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:2px}
+.opt.sel{border-color:var(--rose);background:var(--rose-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.right .lt{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.92}
+.feed{margin-top:16px;border-radius:15px;padding:14px 16px;font-size:15.5px;display:none}
+.feed.show{display:block}
+.feed.ok{background:var(--good-soft)} .feed.no{background:var(--bad-soft)}
+.feed b{display:block;font-size:16.5px}
+.next{width:100%;margin-top:16px;border:0;border-radius:15px;background:var(--rose);
+  color:#fff;font-size:18px;font-weight:700;padding:13px;display:none}
+@media(prefers-color-scheme:dark){.next{color:#20141a}}
+.next.show{display:block}
+/* results */
+.score{text-align:center;padding:30px 10px 6px}
+.ring{width:150px;height:150px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--rose) var(--p,0%),var(--surface2) 0)}
+.ring i{width:118px;height:118px;border-radius:50%;background:var(--bg);display:grid;place-items:center;
+  font-style:normal;font-size:32px;font-weight:700}
+.score h2{font-family:"Amiri",serif;font-size:30px;margin:16px 0 2px}
+.score p{color:var(--muted);margin:0}
+.breakdown{margin:24px 0;display:grid;gap:8px}
+.brow{display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--line);border-radius:13px;padding:9px 15px;font-size:15px}
+.brow .bar{flex:1;margin:0;height:8px}
+.brow b{min-width:52px;text-align:left}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:20px 0}
+.actions button{border-radius:14px;padding:12px;font-size:16px;font-weight:700;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink)}
+.actions button.primary{background:var(--rose);color:#fff;border-color:var(--rose)}
+@media(prefers-color-scheme:dark){.actions button.primary{color:#20141a}}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0}
+.rev .q{font-weight:600;font-size:16.5px}
+.rev p{margin:5px 0;font-size:15px}
+.rev .yours{color:var(--bad)} .rev .correct{color:var(--good);font-weight:600}
+.rev .why{color:var(--muted)}
+.hidden{display:none!important}
+.foot{text-align:center;color:var(--muted);font-size:13.5px;margin-top:36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="heart">🌿 على مهلك، سؤال ورا سؤال</div>
+    <h1>اختبار تشريح العنق والقلب</h1>
+    <p>من محاضراتك نفسها: اللفافة الرقبية، الأوعية، الأعصاب، الدرقية، وأساسيات القلب. كل كلمة صعبة شرحها بين قوسين، وكل جواب إلو تفسير بسيط.</p>
+  </div>
+
+  <div class="modebar" role="tablist" aria-label="وضع الاختبار">
+    <button id="mPractice" class="on">وضع التدريب<small>تصحيح فوري + شرح، بدون مؤقّت</small></button>
+    <button id="mExam">وضع الامتحان<small>مؤقّت دقيقة لكل سؤال، النتيجة بالآخر</small></button>
+  </div>
+
+  <h2 class="sec">اختاري قسم وبلّشي</h2>
+  <div class="grid" id="catGrid"></div>
+
+  <div class="bigrow">
+    <button class="big mix" id="btnMix">خلطة سريعة — ٢٠ سؤال<small>من كل الأقسام، مخلوطة عشوائياً</small></button>
+    <button class="big all" id="btnAll">الاختبار الكامل — <span id="totalN"></span> سؤال<small>كل شي، متل ما بيجي بالامتحان</small></button>
+  </div>
+
+  <details class="traps">
+    <summary>⚠️ فخاخ الامتحان — اقرأيها قبل ما تبلّشي</summary>
+    <ul>
+      <li>غمد السباتي مو طبقة رابعة؛ هو أنبوب من مساهمات الطبقات الثلاث.</li>
+      <li>السباتي المشترك: ولا فرع بالعنق. السباتي الداخلي: ولا فرع بالعنق كمان.</li>
+      <li>جيب سباتي = ضغط الدم. جسم سباتي = أوكسجين (كيمياء الدم).</li>
+      <li>يمين: السباتي المشترك من الجذع العضدي الرأسي. يسار: من قوس الأبهر دغري.</li>
+      <li>الأخمعية الأمامية: وريد تحت الترقوة قدّامها، وشريان تحت الترقوة وراها.</li>
+      <li>الدرقية اللامية مو من العروة الرقبية: ألياف C1 ماشية مع العصب XII.</li>
+      <li>جارات الدرق بتتروّى من الدرقي السفلي، مو العلوي.</li>
+      <li>الدرقي العلوي أول فرع للسباتي الخارجي؛ الدرقي السفلي من الجذع الدرقي الرقبي.</li>
+      <li>العصب XI بينضرب بالمثلث الخلفي لأنو سطحي هنيك؛ والعصب XII بيصالب (بيقطع فوق) غمد السباتي.</li>
+      <li>برزخ الدرقية قدّام الحلقتين الرغاميتين الثانية والثالثة (حسب المحاضرة).</li>
+    </ul>
+  </details>
+  <p class="foot">بالتوفيق 🌿 قسم واحد على مهل، وبعدين أسئلة.</p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <div class="topbar">
+    <span class="chip" id="qCount"></span>
+    <span class="chip" id="qScore"></span>
+    <span class="chip timer hidden" id="qTimer"></span>
+    <button class="quit" id="btnQuit">إنهاء ✕</button>
+  </div>
+  <div class="bar"><i id="progFill" style="width:0%"></i></div>
+  <div class="qcard">
+    <div class="qcat" id="qCat"></div>
+    <div class="qtext" id="qText"></div>
+    <div class="opts" id="opts"></div>
+    <div class="feed" id="feed"></div>
+    <button class="next" id="btnNext">السؤال اللي بعده ←</button>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="hidden">
+  <div class="score">
+    <div class="ring" id="ring"><i id="ringTxt"></i></div>
+    <h2 id="resTitle"></h2>
+    <p id="resSub"></p>
+  </div>
+  <div class="breakdown" id="breakdown"></div>
+  <div class="actions">
+    <button class="primary hidden" id="btnRetryWrong">أعيدي بس اللي غلطتي فيهم</button>
+    <button id="btnAgain">نفس الاختبار من جديد (مخلوط)</button>
+    <button id="btnHome">رجوع للأقسام</button>
+  </div>
+  <h2 class="sec hidden" id="revTitle">مراجعة الأخطاء — على مهلك</h2>
+  <div id="review"></div>
+</section>
+
+</div>
+<script>
+var CATS = {
+  fascia:{name:"اللفافة الرقبية", icon:"🧣", desc:"الطبقات الثلاث وغمد السباتي (الرقبة بيت)"},
+  carotid:{name:"الجملة السباتية", icon:"🛣️", desc:"السباتي المشترك والداخلي والخارجي وفروعه الثمانية"},
+  veins:{name:"الأوردة الوداجية", icon:"🌊", desc:"الوداجي الداخلي والخارجي والأمامي — طرق الرجعة"},
+  nerves:{name:"الأعصاب والعروة الرقبية", icon:"⚡", desc:"الأعصاب القحفية VII–XII والعروة C1–C3"},
+  thyroid:{name:"الدرقية وجارات الدرق", icon:"🦋", desc:"الفراشة بالرقبة: مكانها وترويتها وجاراتها"},
+  heart:{name:"أساسيات القلب", icon:"❤️", desc:"المنصف والتأمور والصمامات والإكليليان"}
+};
+/* [category, question, [options], correctIndex, explanation] */
+var Q = [
+/* ---- fascia ---- */
+["fascia","شو هي اللفافة (Fascia) بالأساس؟",["عضلة رقيقة تحت الجلد","نسيج ضام ليفي (قماش قوي من الجسم) بيلفّ البنى وبيفصلها","غضروف بيحمي الرغامى","طبقة دهن تحت الجلد"],1,"اللفافة قماش قوي من الجسم، وظيفتو يلفّ الأعضاء والعضلات ويفصلها عن بعضها متل حيطان البيت وستايرو."],
+["fascia","أي عضلة قاعدة جوّا اللفافة السطحية (Superficial fascia)؟",["القصية الترقوية الخشائية (SCM)","شبه المنحرفة (Trapezius)","المبطَّحة / الجلدية للعنق (Platysma)","الأخمعية الأمامية"],2,"اللفافة السطحية ستارة رقيقة تحت الجلد مباشرة، وجوّاتها عضلة رقيقة اسمها البلاتيزما (Platysma = عضلة الجلد تبع الرقبة)."],
+["fascia","اللفافة العميقة (Deep fascia) بالعنق كم طبقة أساسية؟",["طبقتين","ثلاث طبقات","أربع طبقات","خمس طبقات"],1,"ثلاث طبقات: الكاسية (Investing)، أمام الرغامى (Pretracheal)، وأمام الفقار (Prevertebral). وغمد السباتي أنبوب إضافي مو طبقة رابعة — هاد فخ!"],
+["fascia","أي طبقة بتنشطر (تنقسم لطبقتين) وبتغلّف عضلتي SCM وشبه المنحرفة؟",["أمام الرغامى","أمام الفقار","الكاسية / المغلِّفة (Investing)","اللفافة السطحية"],2,"الطبقة الكاسية هي الحيط الخارجي للبيت: بتلفّ العنق كله، وعند الزوايا بتنفتح وبتسكّر على SCM وشبه المنحرفة كأنهم بجيبة الحيط."],
+["fascia","الغدة الدرقية (Thyroid) مغطّاية بأي طبقة لفافة؟",["الكاسية","أمام الرغامى — القسم الحشوي","أمام الفقار","اللفافة السطحية"],1,"الطبقة أمام الرغامى (Pretracheal) إلها قسم عضلي وقسم حشوي، والقسم الحشوي بيطوّق الدرقية والرغامى (قصبة الهوا) والمريء (أنبوب الأكل)."],
+["fascia","القسم العضلي من الطبقة أمام الرغامى بيطوّق شو؟",["عضلات تحت اللامي (Infrahyoid = العضلات الشريطية)","عضلات الظهر العميقة","SCM وشبه المنحرفة","عضلات اللسان"],0,"القسم العضلي بيغطّي عضلات تحت اللامي الشريطية، والقسم الحشوي بيغطّي الأحشاء: درقية ورغامى ومريء."],
+["fascia","الطبقة أمام الفقار (Prevertebral) بتعمل غمد أنبوبي حول شو؟",["الدرقية والرغامى","العمود الفقري والعضلات العميقة المرتبطة فيه","غمد السباتي","العظم اللامي"],1,"هي الحيط الخلفي للبيت: أنبوب لفافي حول العمود الفقري (Vertebral column) وعضلات الرقبة العميقة."],
+["fascia","شو محتوى غمد السباتي (Carotid sheath) بالضبط؟",["سباتي خارجي + وداجي خارجي + عصب XI","سباتي مشترك ثم داخلي + وداجي داخلي + عصب مبهم X","سباتي مشترك + وداجي أمامي + عصب XII","شريان تحت الترقوة + وريد تحت الترقوة + عصب X"],1,"ثلاث ركّاب بس بالأنبوب: الشريان السباتي (مشترك وبعدين داخلي)، الوداجي الداخلي، والعصب المبهم (Vagus = العاشر X) قاعد بالنص ورا."],
+["fascia","غمد السباتي بيمتد من وين لوين؟",["من العظم اللامي للترقوة","من قاعدة القحف (قاعدة الجمجمة) لجذر العنق","من زاوية الفك للقص","من الغضروف الدرقي للرغامى"],1,"الأنبوب ماشي من قاعدة الجمجمة فوق لحد جذر العنق (أول الرقبة من تحت)."],
+["fascia","غمد السباتي مكوّن من شو؟",["طبقة رابعة مستقلة من اللفافة العميقة","مساهمات من الطبقات الثلاث للفافة العميقة","اللفافة السطحية بس","نسيج عضلي"],1,"فخ كلاسيكي: الغمد مو طبقة رابعة، هو أنبوب أخد مساهمة من الطبقات الثلاث: الكاسية وأمام الرغامى وأمام الفقار."],
+["fascia","الجزء الخلفي من القسم الحشوي للطبقة أمام الرغامى اسمو شو؟",["اللفافة الشدقية البلعومية (Buccopharyngeal)","اللفافة الكاسية","غمد السباتي","اللفافة السطحية"],0,"الجزء الخلفي اسمو الشدقية البلعومية (Buccopharyngeal fascia) لأنو ورا البلعوم."],
+["fascia","الطبقة أمام الرغامى بتمتد من وين لتحت؟",["من قاعدة القحف","من العظم اللامي (Hyoid = العظم الصغير فوق الحنجرة) لداخل الصدر","من زاوية الفك السفلي","من الترقوة"],1,"بتبدأ من العظم اللامي فوق وبتنزل لداخل الصدر تحت."],
+/* ---- carotid ---- */
+["carotid","السباتي المشترك الأيمن (Right common carotid) بيطلع من وين؟",["قوس الأبهر دغري","الجذع العضدي الرأسي (Brachiocephalic trunk)","الشريان تحت الترقوة","السباتي الداخلي"],1,"يمين من الجذع العضدي الرأسي، ومسيرتو كلها بالعنق. هالفرق يمين/يسار سؤال امتحان مفضّل."],
+["carotid","والسباتي المشترك الأيسر من وين بيطلع؟",["الجذع العضدي الرأسي","الشريان تحت الترقوة الأيسر","قوس الأبهر (Aortic arch) دغري بالصدر","السباتي الخارجي"],2,"اليسار بيطلع دغري من قوس الأبهر بالصدر، وبيفوت عالعنق جنب المفصل القصي الترقوي الأيسر."],
+["carotid","كم فرع بيعطي السباتي المشترك بمسيرتو بالعنق؟",["فرع واحد","فرعين","ولا فرع","ثلاثة فروع"],2,"صفر! السباتي المشترك ما بيعطي ولا فرع بالعنق، بيضل ماشي لحد ما ينقسم."],
+["carotid","السباتي المشترك بينقسم (الانشعاب Bifurcation) عند أي مستوى؟",["العظم اللامي","الحافة العلوية للغضروف الدرقي (Thyroid cartilage)","الترقوة","زاوية الفك السفلي"],1,"عند الحافة العلوية للغضروف الدرقي بينقسم الطريق تنين: خارجي (ظاهر) وداخلي (باطن)."],
+["carotid","الجيب السباتي (Carotid sinus) شو بيراقب؟",["أوكسجين الدم","ضغط الدم","حرارة الجسم","سكر الدم"],1,"احفظي: جيب = ضغط. هو توسّع عند الانشعاب وبداية السباتي الداخلي، فيه مستقبلات ضغط."],
+["carotid","والجسم السباتي (Carotid body) شو بيكشف؟",["ضغط الدم","تغيّرات كيمياء الدم، وبالأخص الأوكسجين","نبض القلب","توازن الجسم"],1,"جسم = أوكسجين. تجمّع مستقبلات كيميائية عند الانشعاب بيحسّ بنقص الأوكسجين."],
+["carotid","أخبار الجيب والجسم السباتي بتوصل للدماغ عن طريق أي عصب؟",["المبهم X","اللساني البلعومي IX","الإضافي XI","تحت اللسان XII"],1,"العصب التاسع IX هو ساعي أخبار الحسّاسات: بيبعت فرع حسي للجيب السباتي."],
+["carotid","كم فرع بيعطي السباتي الداخلي (Internal carotid) بالرقبة؟",["ثمانية فروع","ثلاثة فروع","فرع واحد","ولا فرع"],3,"صفر — هاد فخ الامتحان الأشهر. السباتي الداخلي طريق سريع: ما إلو ولا مخرج بالرقبة، دغري عالدماغ."],
+["carotid","السباتي الداخلي بيروي (يغذّي بالدم) شو؟",["الوجه والفروة","نصفي الكرة المخية والعينين ومحتويات الحجاج والجبهة","الغدة الدرقية","عضلات الرقبة"],1,"بيفوت عالقحف وبيغذّي الدماغ والعينين والجبهة. أما الوجه والفروة فمن السباتي الخارجي."],
+["carotid","كم فرع للسباتي الخارجي (External carotid)؟",["ستة","سبعة","ثمانية","تسعة"],2,"ثمانية فروع، بيبلّش يعطيها دغري بعد الانشعاب. جملة الحفظ: Some Anatomists Like Freaking Out Poor Medical Students."],
+["carotid","شو أول فرع للسباتي الخارجي؟",["اللساني (Lingual)","الوجهي (Facial)","الدرقي العلوي (Superior thyroid)","القذالي (Occipital)"],2,"الدرقي العلوي أول فرع، وبيوصّل للقطب العلوي للغدة الدرقية."],
+["carotid","أي من هدول مو من فروع السباتي الخارجي؟",["البلعومي الصاعد","الأذني الخلفي","الدرقي السفلي","الصدغي السطحي"],2,"الدرقي السفلي مو من السباتي الخارجي! هو من الجذع الدرقي الرقبي. الباقي كلهم من الثمانية."],
+["carotid","الفرعان الانتهائيان (اللي بينتهي فيهم) للسباتي الخارجي هنن؟",["اللساني والوجهي","الصدغي السطحي والفك العلوي (Maxillary)","القذالي والأذني الخلفي","الدرقي العلوي والبلعومي الصاعد"],1,"الطريق بينتهي بفرعين: الصدغي السطحي والفك العلوي (Maxillary)."],
+["carotid","السباتي المشترك بالعنق ماشي وين بالنسبة للرغامى والمريء؟",["قدّامهم","وحشي (على جنبهم) وجوّا غمد السباتي","وراهم","بيناتهم"],1,"بيطلع على جنب الرغامى والمريء، محمي جوّا أنبوب غمد السباتي."],
+/* ---- veins ---- */
+["veins","الوداجي الداخلي (Internal jugular vein) بيبدأ كاستمرار متوسّع لأي جيب؟",["الجيب الإكليلي","الجيب السيني (Sigmoid sinus)","الجيب الصخري العلوي","الجيب المستقيم"],1,"هو المصرف الكبير: بيبدأ من الجيب السيني، وبياخد كمان من الجيب الصخري السفلي."],
+["veins","الوداجي الداخلي بيطلع من الجمجمة عبر أي ثقبة؟",["الثقبة الإبرية الخشائية","النفق تحت اللسان","الثقبة الوداجية (Jugular foramen)","الثقبة العظمى"],2,"من الثقبة الوداجية، ومعو بنفس الثقبة الأعصاب IX وX وXI."],
+["veins","الوداجي الداخلي بينزل بالعنق وين؟",["سطحي فوق SCM","جوّا غمد السباتي","ورا العمود الفقري","قدّام الرغامى"],1,"جوّا الأنبوب مع السباتي والمبهم: بالأول ورا السباتي الداخلي، وبعدين بيصير على جنبو لتحت."],
+["veins","الوداجي الداخلي بينتهي كيف؟",["بيصبّ بالوداجي الخارجي","بيتّحد مع وريد تحت الترقوة وبيشكّلوا الوريد العضدي الرأسي","بيصبّ بالأذين الأيمن دغري","بيتّحد مع الوداجي الأمامي"],1,"ورا النهاية القصية للترقوة بيلتقي مع تحت الترقوة وبيصيروا الوريد العضدي الرأسي (Brachiocephalic vein)."],
+["veins","الوداجي الخارجي (External jugular) بيتشكّل من اتحاد أي وريدين؟",["الوجهي واللساني","خلف الفك السفلي (Retromandibular) والأذني الخلفي","الوداجي الأمامي والرقبي المستعرض","الدرقي العلوي والمتوسط"],1,"جنب زاوية الفك السفلي: خلف الفك + أذني خلفي = وداجي خارجي."],
+["veins","الوداجي الخارجي ماشي وين بالنسبة لعضلة SCM؟",["عميق تحتها","سطحي فوقها (لهيك بينشاف بسهولة)","جوّا غمد السباتي","ورا شبه المنحرفة"],1,"ماشي برّا فوق SCM، لهيك بينشاف على الرقبة. وبعدين بيفوت عميق عند الترقوة وبيصبّ بوريد تحت الترقوة."],
+["veins","الوداجي الخارجي بالآخر بيصبّ وين؟",["الوداجي الداخلي","الوريد العضدي الرأسي دغري","وريد تحت الترقوة","الوداجي الأمامي"],2,"بيفوت عميق بالنسبة للترقوة وبيصبّ بوريد تحت الترقوة."],
+["veins","الوداجي الأمامي (Anterior jugular) وين بينزل وبيصبّ؟",["فوق SCM وبيصبّ بالداخلي","على جنب الخط الناصف وبيصبّ بوريد تحت الترقوة","جوّا غمد السباتي","ورا الغدة الدرقية"],1,"بيتشكّل من أوردة صغيرة عند/فوق العظم اللامي، بينزل جنب الخط الناصف، وبيصبّ بتحت الترقوة. واليمين واليسار غالباً بيتصلوا بقوس وريدية وداجية."],
+["veins","العضلة الأخمعية الأمامية (Anterior scalene): وريد تحت الترقوة وين بالنسبة إلها؟",["وراها","قدّامها","فوقها","جوّاتها"],1,"العضلة باب: الوريد قدّام الباب والشريان وراه. وهي بتقسّم شريان تحت الترقوة لثلاثة أقسام — نقطة علام امتحانية."],
+["veins","وشريان تحت الترقوة (Subclavian artery) وين بالنسبة للأخمعية الأمامية؟",["قدّامها","وراها","تحتها","ما بيمرّ جنبها"],1,"الشريان ورا العضلة والوريد قدّامها. احفظيها كصورة باب وبتثبت."],
+/* ---- nerves ---- */
+["nerves","العصب الوجهي VII بيطلع من أي ثقبة؟",["الثقبة الوداجية","الثقبة الإبرية الخشائية","النفق تحت اللسان","الثقبة البيضوية"],1,"من الثقبة الإبرية الخشائية، وبيحرّك البطن الخلفي لذات البطنين والإبرية اللامية والبلاتيزما."],
+["nerves","أي أعصاب بتطلع من الثقبة الوداجية؟",["VII وVIII","IX وX وXI","XI وXII","X وXII بس"],1,"ثلاثة أعصاب مع الوداجي الداخلي: اللساني البلعومي IX، المبهم X، والإضافي XI."],
+["nerves","العصب اللساني البلعومي IX شو شغلتو بالعنق؟",["بيحرّك SCM","بيحرّك الإبرية البلعومية وبيبعت فرع حسي للجيب السباتي","بيحرّك اللسان","تعصيب جلدي للرقبة"],1,"هو ساعي أخبار الحسّاسات: فرع حسي للجيب السباتي وفروع حسية للبلعوم، وبيحرّك العضلة الإبرية البلعومية."],
+["nerves","العصب المبهم X بينزل بالعنق وين؟",["سطحي فوق SCM","جوّا غمد السباتي","بالمثلث الخلفي","قدّام الرغامى"],1,"الراكب الهادي جوّا الأنبوب، بين السباتي والوداجي الداخلي."],
+["nerves","أي عصب بيخاف منو جرّاح الدرقية لأنو إذا انضرب بيبحّ الصوت؟",["العصب الإضافي XI","الحنجري الراجع (Recurrent laryngeal) من المبهم X","تحت اللسان XII","الوجهي VII"],1,"الحنجري الراجع بيلفّ وبيطلع عند دخول الصدر وبيمرّ جنب الدرقية — إذا انقطع بالعملية بيبحّ الصوت."],
+["nerves","العصب الحنجري العلوي (من المبهم) بينقسم لشو؟",["أمامي وخلفي","خارجي وداخلي","علوي وسفلي","يمين ويسار"],1,"بينقسم لفرع خارجي وفرع داخلي."],
+["nerves","العصب الإضافي XI بيحرّك أي عضلات؟",["عضلات اللسان","SCM وشبه المنحرفة","عضلات الشريط","البلاتيزما"],1,"بيشغّل SCM وشبه المنحرفة — إذا انضرب بيتدلّى الكتف."],
+["nerves","أي عصب أكتر عرضة للإصابة بالمثلث الخلفي وليش؟",["XII لأنو عميق","XI لأنو سطحي هنيك","X لأنو بالغمد","IX لأنو صغير"],1,"الإضافي XI سطحي بالمثلث الخلفي، فأي جرح أو عملية هنيك ممكن يضربو. وبالمناسبة: ما بيعطي فروع بالمثلث الأمامي."],
+["nerves","العصب تحت اللسان XII بيطلع من وين وبيحرّك شو؟",["الثقبة الوداجية — SCM","النفق تحت اللسان — عضلات اللسان","الثقبة الإبرية الخشائية — البلاتيزما","الضفيرة الرقبية — الجلد"],1,"هو سوّاق اللسان. وبيصالب (بيقطع فوق) غمد السباتي، فانتبهوا من أذيتو بعلاج آفات السباتي. وما بيعطي فروع بالمثلث الأمامي."],
+["nerves","العروة الرقبية (Ansa cervicalis) أليافها من أي أعصاب رقبية؟",["C1–C3","C3–C5","C5–C7","C2–C4"],0,"حلقة أسلاك من C1 لـ C3 بتشغّل عضلات الشريط بالمثلث الأمامي."],
+["nerves","العروة الرقبية بتعصّب أي عضلات؟",["القصية الدرقية والقصية اللامية والكتفية اللامية","الدرقية اللامية بس","SCM وشبه المنحرفة","ذات البطنين والإبرية اللامية"],0,"ثلاث عضلات شريطية: قصية درقية، قصية لامية، كتفية لامية. والدرقية اللامية مو معهم — هاد الفخ."],
+["nerves","العضلة الدرقية اللامية (Thyrohyoid) من وين بتاخد تعصيبها؟",["من العروة الرقبية","ألياف C1 ماشية مع العصب تحت اللسان XII","من العصب المبهم X","من العصب الإضافي XI"],1,"الفخ الأشهر: الدرقية اللامية مو من العروة. ألياف C1 بتوصلها راكبة مع XII، لأنو الجذر العلوي للعروة بينضم لـ XII."],
+/* ---- thyroid ---- */
+["thyroid","الغدة الدرقية وين قاعدة بالضبط؟",["ورا المريء","قدّام بالعنق، تحت ووحشي الغضروف الدرقي","فوق العظم اللامي","بالمثلث الخلفي"],1,"فراشة بالرقبة: فصّين (جناحين) بيغطّوا السطوح الأمامية الوحشية للرغامى والغضروف الحلقي والجزء السفلي من الغضروف الدرقي."],
+["thyroid","برزخ الدرقية (Isthmus = الجسر بين الفصّين) بيعدّي قدّام أي حلقات رغامية؟",["الأولى والثانية","الثانية والثالثة","الرابعة والخامسة","السادسة والسابعة"],1,"حسب محاضرتك: الحلقتين الثانية والثالثة. احفظي رقم المحاضرة متل ما هو."],
+["thyroid","الدرقية قاعدة عميق بالنسبة لأي عضلات؟",["SCM وشبه المنحرفة","القصية اللامية والقصية الدرقية والكتفية اللامية","الأخمعيات","ذات البطنين"],1,"قاعدة بالمسكن الحشوي للعنق، تحت عضلات الشريط الثلاث."],
+["thyroid","الشريان الدرقي العلوي (Superior thyroid) فرع مين؟",["الجذع الدرقي الرقبي","أول فرع للسباتي الخارجي","السباتي الداخلي","شريان تحت الترقوة دغري"],1,"أول فرع للسباتي الخارجي، بيوصّل للقطب العلوي للفص وبيقسم لفرعين غديين أمامي وخلفي."],
+["thyroid","والشريان الدرقي السفلي (Inferior thyroid) فرع مين؟",["السباتي الخارجي","الجذع الدرقي الرقبي (Thyrocervical trunk)","قوس الأبهر","الشريان الفقري"],1,"من الجذع الدرقي الرقبي اللي بيطلع من الجزء الأول لشريان تحت الترقوة، وبيوصّل للقطب السفلي للفص."],
+["thyroid","الجذع الدرقي الرقبي بيطلع من وين؟",["السباتي المشترك","الجزء الأول لشريان تحت الترقوة","قوس الأبهر","الجذع العضدي الرأسي"],1,"من الجزء الأول لتحت الترقوة — والجزء الأول هو اللي قبل الأخمعية الأمامية."],
+["thyroid","جارات الدرق (Parathyroid) كم وحدة ووين قاعدة؟",["وحدتين قدّام الدرقية","أربع (زوجين) على السطح العميق لفصّي الدرقية","ستة حول الرغامى","وحدة وحدة بالبرزخ"],1,"أربع بنى صغيرة بيضوية صفرا مخبّاية على السطح العميق (الخلفي) للفصّين: علوية وسفلية، ومواضعها متغيّرة."],
+["thyroid","أي شريان بيروي جارات الدرق؟",["الدرقي العلوي","الدرقي السفلي","السباتي الداخلي","الوجهي"],1,"فخ كلاسيكي: جارات الدرق بتاكل من الدرقي السفلي، مو العلوي. فرعو الصاعد بيرويها."],
+["thyroid","شو وظيفة جارات الدرق المشهورة؟",["إنتاج هرمون الدرقية","تنظيم الكالسيوم بالدم","تنظيم ضغط الدم","إنتاج الأنسولين"],1,"هنن مسؤولين عن توازن الكالسيوم. صغار بس شغلهم كبير."],
+["thyroid","ليش الدرقية بتتحرك لفوق مع البلع؟",["لأنها ملتصقة بالجلد","لأنها مغطّاية بالطبقة أمام الرغامى ومرتبطة بالحنجرة والرغامى","لأنو عضلات الشريط بتشدّها","ما بتتحرك أصلاً"],1,"مغطّاية بلفافة أمام الرغامى الحشوية وملتصقة بالبنى اللي بتتحرك مع البلع، لهيك الطبيب بيحسّها بتطلع وبتنزل."],
+/* ---- heart ---- */
+["heart","المنصف (Mediastinum = الفراغ بنص الصدر بين الرئتين) بينقسم كيف؟",["أيمن وأيسر","علوي وسفلي، والسفلي: أمامي ومتوسط وخلفي","قدّامي وخلفي بس","ما بينقسم"],1,"القلب قاعد بالمنصف المتوسط من القسم السفلي. والزاوية القصية هي علامة التقسيم بين العلوي والسفلي."],
+["heart","شو العلامة اللي بتفصل المنصف العلوي عن السفلي؟",["الترقوة","الزاوية القصية (Sternal angle)","الحجاب الحاجز","الثلمة فوق القص"],1,"الزاوية القصية (مكان اتصال قبضة القص بجسمو) هي خط التقسيم."],
+["heart","التأمور (Pericardium = الكيس اللي بيغلّف القلب) مكوّن من شو؟",["طبقة وحدة عضلية","طبقة ليفية برّا وطبقة مصلية جوّا","غضروف وعظم","لفافة رقبية"],1,"برّا طبقة ليفية قوية، وجوّا مصلية إلها وريقة جدارية ووريقة حشوية."],
+["heart","الوريقة الحشوية من التأمور المصلي اللي لاصقة بالقلب اسمها شو؟",["الشغاف","النخاب (Epicardium)","العضلة القلبية","الجنبة"],1,"النخاب هو الطبقة اللاصقة بسطح القلب. أما الشغاف فهو البطانة الداخلية للأجواف."],
+["heart","الصمام الأذيني البطيني الأيمن اسمو شو؟",["التاجي (Mitral)","ثلاثي الشرف (Tricuspid)","الأبهري","الرئوي"],1,"يمين = ثلاثي الشرف (٣ شرف)، يسار = التاجي ثنائي الشرف (شرفتين)."],
+["heart","والصمام الأذيني البطيني الأيسر؟",["ثلاثي الشرف","التاجي / ثنائي الشرف (Mitral)","الرئوي","الأبهري"],1,"التاجي على اليسار بين الأذين الأيسر والبطين الأيسر."],
+["heart","شرف الصمامات الأذينية البطينية بتتثبت كيف؟",["بالحبال الوترية (Chordae tendineae) على العضلات الحليمية","بالتصاقها بجدار القلب","بالأوتار العظمية","ما بتتثبت، حرة"],0,"الحبال الوترية بتربط الشرف بالعضلات الحليمية وبتشدّها حتى ما تنقلب لورا وقت انقباض البطين."],
+["heart","الصمامات الهلالية (Semilunar) هنن أي صمامين؟",["التاجي وثلاثي الشرف","الأبهري والرئوي","الوداجي والسباتي","الأذينيان"],1,"الأبهري والرئوي، وكل واحد ٣ شرف هلالية فيها عقدة (Nodule) وحافة رقيقة (Lunule) ووراها جيب (Sinus)."],
+["heart","الشرايين الإكليلية (Coronary arteries) بتطلع من وين؟",["من البطين الأيسر","من جيوب الصمام الأبهري","من الأذين الأيمن","من الشريان الرئوي"],1,"من الجيوب اللي ورا شرف الصمام الأبهري — لهيك القلب بياخد دمو أول واحد."],
+["heart","الإكليلي الأيسر بينقسم لشو؟",["هامشي أيمن وبين بطينين خلفي","بين بطينين أمامي ومنعطف (Circumflex)","درقي علوي وسفلي","سباتي خارجي وداخلي"],1,"الأيسر بينقسم لفرع بين بطينين أمامي وفرع منعطف بيلفّ حول القلب."],
+["heart","الإكليلي الأيمن بيعطي غالباً أي فرع مهم؟",["المنعطف","بين البطينين الأمامي","بين البطينين الخلفي (والهامشي الأيمن)","الدرقي السفلي"],2,"الأيمن بيمشي بالتلم الإكليلي وبيعطي الهامشي الأيمن وغالباً بين البطينين الخلفي."],
+["heart","الأوردة القلبية بتجمع وين وبتصبّ وين؟",["بالجيب السيني وبتصبّ بالوداجي","بالجيب الإكليلي (Coronary sinus) وبيصبّ بالأذين الأيمن","بالأبهر دغري","بالوريد العضدي الرأسي"],1,"الجيب الإكليلي بيجمع دم عضلة القلب الوريدي وبيصبّو بالأذين الأيمن."]
+];
+
+var mode = "practice";
+var session = null, timerId = null;
+var LETTERS = ["أ","ب","ج","د"];
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function catCount(c){return Q.filter(function(q){return q[0]===c;}).length;}
+
+function renderHome(){
+  $("totalN").textContent = Q.length;
+  var g = $("catGrid"); g.innerHTML = "";
+  Object.keys(CATS).forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "cat";
+    b.innerHTML = '<div class="ic">'+CATS[c].icon+'</div><h3>'+CATS[c].name+'</h3><p>'+CATS[c].desc+'</p><span class="n">'+catCount(c)+' سؤال</span>';
+    b.onclick = function(){ start(Q.filter(function(q){return q[0]===c;})); };
+    g.appendChild(b);
+  });
+}
+$("mPractice").onclick = function(){ setMode("practice"); };
+$("mExam").onclick = function(){ setMode("exam"); };
+function setMode(m){ mode=m;
+  $("mPractice").classList.toggle("on", m==="practice");
+  $("mExam").classList.toggle("on", m==="exam");
+}
+$("btnMix").onclick = function(){ start(shuffle(Q).slice(0,20)); };
+$("btnAll").onclick = function(){ start(Q.slice()); };
+
+function start(pool){
+  var items = shuffle(pool).map(function(q){
+    var opts = q[2].map(function(t,i){return {t:t, ok:i===q[3]};});
+    return {cat:q[0], q:q[1], opts:shuffle(opts), why:q[4], picked:-1};
+  });
+  session = {items:items, idx:0, score:0, mode:mode, pool:pool,
+             deadline: Date.now() + items.length*60*1000};
+  show("quiz");
+  clearInterval(timerId);
+  if(mode==="exam"){ $("qTimer").classList.remove("hidden"); tick(); timerId=setInterval(tick,500); }
+  else $("qTimer").classList.add("hidden");
+  renderQ();
+}
+function tick(){
+  var left = Math.max(0, session.deadline - Date.now());
+  var s = Math.ceil(left/1000);
+  var mm = Math.floor(s/60), ss = s%60;
+  $("qTimer").textContent = "⏱ " + mm + ":" + (ss<10?"0":"") + ss;
+  $("qTimer").classList.toggle("low", s<=60);
+  if(left<=0){ clearInterval(timerId); finish(); }
+}
+function show(id){
+  ["home","quiz","results"].forEach(function(s){ $(s).classList.toggle("hidden", s!==id); });
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  var it = session.items[session.idx];
+  $("qCount").textContent = "سؤال " + (session.idx+1) + " من " + session.items.length;
+  $("qScore").textContent = session.mode==="practice"
+    ? "نتيجتك: " + session.score + " ✓" : "وضع الامتحان";
+  $("progFill").style.width = (session.idx/session.items.length*100) + "%";
+  $("qCat").textContent = CATS[it.cat].icon + " " + CATS[it.cat].name;
+  $("qText").textContent = it.q;
+  var box = $("opts"); box.innerHTML = "";
+  it.opts.forEach(function(o,i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="lt">'+LETTERS[i]+'</span><span></span>';
+    b.lastChild.textContent = o.t;
+    b.onclick = function(){ pick(i); };
+    box.appendChild(b);
+  });
+  $("feed").className = "feed"; $("feed").innerHTML = "";
+  $("btnNext").className = "next";
+  $("btnNext").textContent = session.idx === session.items.length-1 ? "شوفي النتيجة 🎉" : "السؤال اللي بعده ←";
+}
+function pick(i){
+  var it = session.items[session.idx];
+  if(it.picked !== -1) return;
+  it.picked = i;
+  var correct = it.opts[i].ok;
+  if(correct) session.score++;
+  var btns = $("opts").children;
+  if(session.mode === "exam"){
+    btns[i].classList.add("sel");
+    for(var k=0;k<btns.length;k++) btns[k].disabled = true;
+    setTimeout(next, 350);
+    return;
+  }
+  for(var k2=0;k2<btns.length;k2++){
+    btns[k2].disabled = true;
+    if(it.opts[k2].ok) btns[k2].classList.add("right");
+    else if(k2===i) btns[k2].classList.add("wrong");
+  }
+  var f = $("feed");
+  f.className = "feed show " + (correct ? "ok" : "no");
+  f.innerHTML = "<b>" + (correct ? "برافو، صح! 🎉" : "مو مشكلة، هيك منتعلّم 🌿") + "</b>";
+  f.appendChild(document.createTextNode(it.why));
+  $("qScore").textContent = "نتيجتك: " + session.score + " ✓";
+  $("btnNext").classList.add("show");
+}
+function next(){
+  if(session.idx < session.items.length-1){ session.idx++; renderQ(); }
+  else finish();
+}
+$("btnNext").onclick = next;
+$("btnQuit").onclick = function(){ clearInterval(timerId); show("home"); };
+
+function finish(){
+  clearInterval(timerId);
+  var items = session.items, total = items.length;
+  var score = items.filter(function(it){ return it.picked>=0 && it.opts[it.picked].ok; }).length;
+  var pct = Math.round(score/total*100);
+  $("progFill").style.width = "100%";
+  $("ring").style.setProperty("--p", pct + "%");
+  $("ringTxt").textContent = pct + "٪";
+  var title, sub;
+  if(pct>=90){ title="ممتازة! جاهزة للامتحان 🌟"; sub="هيك مستوى بيفرّح القلب. راجعي الأخطاء الصغيرة وخلص."; }
+  else if(pct>=75){ title="كتير منيح، قرّبتي 💪"; sub="الأساس ثابت. راجعي اللي غلطتي فيهم تحت وبيصير كامل."; }
+  else if(pct>=50){ title="منيح، وعم تتقدّمي 🌿"; sub="نص الطريق انقطع. اقرأي شرح الأخطاء على مهلك وأعيديهم."; }
+  else { title="ولا يهمّك، كلنا بلّشنا من هون 🤍"; sub="ارجعي لصفحة الفخاخ وجرّبي قسم واحد بس أول شي، على مهلك."; }
+  $("resTitle").textContent = title;
+  $("resSub").textContent = "جاوبتي صح على " + score + " من " + total + " سؤال. " + sub;
+
+  var bd = $("breakdown"); bd.innerHTML = "";
+  Object.keys(CATS).forEach(function(c){
+    var inCat = items.filter(function(it){return it.cat===c;});
+    if(!inCat.length) return;
+    var ok = inCat.filter(function(it){return it.picked>=0 && it.opts[it.picked].ok;}).length;
+    var row = document.createElement("div"); row.className = "brow";
+    row.innerHTML = "<span>"+CATS[c].icon+" "+CATS[c].name+'</span><div class="bar"><i style="width:'+
+      Math.round(ok/inCat.length*100)+'%"></i></div><b>'+ok+"/"+inCat.length+"</b>";
+    bd.appendChild(row);
+  });
+
+  var wrong = items.filter(function(it){ return !(it.picked>=0 && it.opts[it.picked].ok); });
+  $("btnRetryWrong").classList.toggle("hidden", wrong.length===0);
+  $("btnRetryWrong").onclick = function(){
+    var pool = wrong.map(function(it){
+      var opts = it.opts.map(function(o){return o.t;});
+      var ci = it.opts.findIndex(function(o){return o.ok;});
+      return [it.cat, it.q, opts, ci, it.why];
+    });
+    start(pool);
+  };
+  $("btnAgain").onclick = function(){ start(session.pool); };
+  $("btnHome").onclick = function(){ show("home"); };
+
+  $("revTitle").classList.toggle("hidden", wrong.length===0);
+  var rev = $("review"); rev.innerHTML = "";
+  wrong.forEach(function(it){
+    var d = document.createElement("div"); d.className = "rev";
+    var correctTxt = it.opts.filter(function(o){return o.ok;})[0].t;
+    var yourTxt = it.picked>=0 ? it.opts[it.picked].t : "ما جاوبتي (خلص الوقت)";
+    d.innerHTML = '<div class="q"></div><p class="yours">جوابك: </p><p class="correct">الصح: </p><p class="why"></p>';
+    d.children[0].textContent = CATS[it.cat].icon + " " + it.q;
+    d.children[1].textContent = "جوابك: " + yourTxt;
+    d.children[2].textContent = "الصح: " + correctTxt;
+    d.children[3].textContent = it.why;
+    rev.appendChild(d);
+  });
+  show("results");
+}
+renderHome();
+</script>
+</body>
+</html>
